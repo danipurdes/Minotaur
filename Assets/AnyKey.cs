@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.SceneManagement;
 using System.Collections;
 
 public class AnyKey : MonoBehaviour {
@@ -11,6 +12,6 @@ public class AnyKey : MonoBehaviour {
 	// Update is called once per frame
 	void Update () {
 		if (Input.anyKey)
-			Application.LoadLevel ("Game");
+			SceneManager.LoadScene ("Game");
 	}
 }

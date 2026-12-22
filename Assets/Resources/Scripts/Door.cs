@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.SceneManagement;
 using System.Collections;
 
 public class Door : Tile {
@@ -15,6 +16,6 @@ public class Door : Tile {
 	}
 
 	void onTriggerEnter2D(Collider collisionInfo) {
-		Application.LoadLevel ("Title");
+		SceneManager.LoadScene ("Title");
 	}
 }
