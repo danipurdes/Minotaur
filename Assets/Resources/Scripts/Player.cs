@@ -1,9 +1,14 @@
 ﻿using UnityEngine;
+using UnityEngine.InputSystem;
 using System.Collections;
 
 public class Player : MonoBehaviour {
 
 	private float moveSpeed = 3.0f;
+
+	public InputAction moveAction;
+	public InputAction rotateLeftAction;
+	public InputAction rotateRightAction;
 
 	Sprite[] playerSprite;
 	SpriteRenderer sr;
@@ -34,33 +39,35 @@ public class Player : MonoBehaviour {
 
 		transform.position = new Vector3 (transform.position.x, transform.position.y, -1);
 	}
-	
+
+	void OnEnable()
+	{
+		moveAction.Enable();
+		rotateLeftAction.Enable();
+		rotateRightAction.Enable();
+	}
+
+	void OnDisable()
+	{
+		moveAction.Disable();
+		rotateLeftAction.Disable();
+		rotateRightAction.Disable();
+	}
+
 	// Update is called once per frame
 	void Update () {
 
 		GameObject door = GameObject.Find("Door");
-		if (Mathf.RoundToInt(door.transform.position.x) == Mathf.RoundToInt(gameObject.transform.position.x) && 
+		if (Mathf.RoundToInt(door.transform.position.x) == Mathf.RoundToInt(gameObject.transform.position.x) &&
 		    Mathf.RoundToInt(gameObject.transform.position.y) == Mathf.RoundToInt(door.transform.position.y)) {
 		}
 
 		bool moving = false;
 
-		if (Input.GetKey ("a")) {
-			transform.Translate (-moveSpeed * Time.deltaTime, 0, 0);
-			moving = true;
-		}
-		if (Input.GetKey ("d")) {
-			transform.Translate (moveSpeed * Time.deltaTime, 0, 0);
-			moving = true;
-		}
-		if (Input.GetKey ("s")) {
-			transform.Translate (0, -moveSpeed * Time.deltaTime, 0);
-			moving = true;
-		}
-		if (Input.GetKey ("w")) {
-			transform.Translate (0, moveSpeed * Time.deltaTime, 0);
-			moving = true;
-		}
+		var move = moveAction.ReadValue<Vector2>();
+		move *= (moveSpeed * Time.deltaTime);
+		transform.Translate(move.x, move.y, 0);
+		moving = Mathf.Abs(move.x) > Mathf.Epsilon || Mathf.Abs(move.y) > Mathf.Epsilon;
 
 		if (isRotatingLeft) {
 			transform.Rotate (0, 0, 120 * Time.deltaTime);
@@ -78,10 +85,10 @@ public class Player : MonoBehaviour {
 			}
 		}
 
-		if (Input.GetKey ("j")) {
+		if (rotateLeftAction.WasPerformedThisFrame()) {
 			isRotatingLeft = !isRotatingRight;
 		}
-		if (Input.GetKey ("l")) {
+		if (rotateRightAction.WasPerformedThisFrame()) {
 			isRotatingRight = !isRotatingLeft;
 		}
 
