@@ -41,7 +41,6 @@ public class Player : MonoBehaviour {
 		GameObject door = GameObject.Find("Door");
 		if (Mathf.RoundToInt(door.transform.position.x) == Mathf.RoundToInt(gameObject.transform.position.x) && 
 		    Mathf.RoundToInt(gameObject.transform.position.y) == Mathf.RoundToInt(door.transform.position.y)) {
-
 		}
 
 		bool moving = false;
